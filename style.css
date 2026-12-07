@@ -23,3 +23,26 @@ main.wrap{padding-top:20px}
 .habitat-nav :focus-visible{outline:2px solid #9affef;outline-offset:-3px}
 @media(max-width:680px){.glass{grid-template-columns:auto minmax(0,1fr) auto;gap:5px}.habitat-nav{justify-self:start}.habitat-choice{width:125px;font-size:13px}.habitat-nav button{width:28px}.glass>.viewtools:first-child:has([hidden]){display:none}.glass:has(#hide-tools[hidden]){grid-template-columns:1fr auto}}
 @media(max-width:365px){.tank:is(:fullscreen,.expanded) .habitat-choice{width:100px}.tank:is(:fullscreen,.expanded) .glass{gap:2px}}
+
+/* The same mixer moves into the tank while it owns the full screen. */
+.viewtools #ambient-toggle[hidden], .tank > .ambience[hidden],
+.tank.controls-hidden > .ambience { display:none }
+.viewtools #ambient-toggle[aria-expanded="true"] { color:#9bf6ea; background:#163444 }
+.tank > .ambience {
+ position:absolute;
+ z-index:1;
+ inset:54px max(8px,env(safe-area-inset-right)) auto auto;
+ width:min(340px,calc(100% - 16px));
+ max-height:calc(100% - 62px - env(safe-area-inset-bottom));
+ overflow:auto;
+ overscroll-behavior:contain;
+ margin:0;
+ padding:12px 14px;
+ background:#111c2cf5;
+ box-shadow:0 8px 24px #040a1480;
+}
+.tank > .ambience .layers { grid-template-columns:minmax(0,1fr); gap:8px }
+.tank > .ambience .layer input { width:27%; min-width:48px }
+@media(max-width:420px) {
+ .tank .audio-view button:not(#tank-bgm) { width:28px }
+}

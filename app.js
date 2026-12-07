@@ -83,17 +83,43 @@ select(index,false);volumeUI();
 function clock(){el('clock').textContent=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',hour12:false})}clock();setInterval(clock,10000);
 const tank=el('tank'),expand=el('expand');
 const hideTools=el('hide-tools'),ocean=el('ocean');
+const ambientToggle=el('ambient-toggle'),ambientControls=el('ambient-controls');
+const musicPanel=ambientControls.previousElementSibling;
+function showAmbientControls(open){
+ ambientControls.hidden=!open;
+ ambientToggle.setAttribute('aria-expanded',String(open))
+}
+ambientToggle.onclick=()=>showAmbientControls(ambientControls.hidden);
+ambientControls.addEventListener('keydown',event=>{
+ if(event.key!=='Escape'||ambientControls.parentElement!==tank)return;
+ event.preventDefault();event.stopPropagation();
+ showAmbientControls(false);
+ ambientToggle.focus()
+});
+
 function expandUI(){
  const full=document.fullscreenElement===tank||tank.classList.contains('expanded');
  if(!full){
   ocean.title='タップして餌をあげる';
   tank.classList.remove('controls-hidden');
  }
+ if(full&&ambientControls.parentElement!==tank){
+  showAmbientControls(false);
+  tank.append(ambientControls)
+ }else if(!full&&ambientControls.parentElement===tank){
+  const focusWasInPanel=ambientControls.contains(document.activeElement);
+  musicPanel.after(ambientControls);
+  showAmbientControls(true);
+  if(focusWasInPanel)expand.focus({preventScroll:true})
+ }
+ ambientToggle.hidden=!full;
+ if(!full)ambientToggle.setAttribute('aria-expanded','false');
  hideTools.hidden=!full;
  expand.title=full?'全画面表示を終了':'水槽を全画面表示';
  expand.setAttribute('aria-label',expand.title)
 }
 hideTools.onclick=()=>{
+ showAmbientControls(false);
  tank.classList.add('controls-hidden');
  ocean.focus({preventScroll:true});
  ocean.title='タップして操作を表示';
