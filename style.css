@@ -46,3 +46,24 @@ main.wrap{padding-top:20px}
 @media(max-width:420px) {
  .tank .audio-view button:not(#tank-bgm) { width:28px }
 }
+
+.track-browser {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px 12px;
+ margin-top:14px;
+}
+.track-browser label, .track-credit { color:#acbdd0; font-size:.875rem }
+#track-select {
+ min-width:0;
+ max-width:100%;
+ padding:5px 8px;
+ border:1px solid #3b5567;
+ border-radius:6px;
+ background:#132338;
+ color:#e7edf8;
+ font:inherit;
+}
+.track-credit { display:flex; flex-wrap:wrap; gap:4px 10px }
+.track-credit a { color:#a5e5df }
