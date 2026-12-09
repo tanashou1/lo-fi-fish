@@ -107,5 +107,26 @@ const tracks = [
     "source": "https://commons.wikimedia.org/wiki/File:609562_migfus20_background-music.ogg",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "licenseName": "CC BY 4.0"
+  },
+  {
+    "id": "lagoon-drift",
+    "title": "Lagoon Drift",
+    "artist": "Lo-fi Fish",
+    "genre": "オリジナル",
+    "file": "audio/0.wav"
+  },
+  {
+    "id": "moonlit-tides",
+    "title": "Moonlit Tides",
+    "artist": "Lo-fi Fish",
+    "genre": "オリジナル",
+    "file": "audio/1.wav"
+  },
+  {
+    "id": "coral-breeze",
+    "title": "Coral Breeze",
+    "artist": "Lo-fi Fish",
+    "genre": "オリジナル",
+    "file": "audio/2.wav"
   }
 ];

@@ -14,13 +14,14 @@ function volumeUI(){if(output)output.gain.value=muted?0:volume;let v=muted?0:Mat
 volume=savedVolume/100;let audible=savedVolume||45;
 el('volume').oninput=e=>{muted=false;volume=Number(e.target.value)/100;if(volume)audible=Number(e.target.value);volumeUI();save()};
 el('mute').onclick=()=>{if(!volume){volume=audible/100;muted=false}else muted=!muted;volumeUI();save()};
-function cover(){const c=el('cover').getContext('2d');const palettes=[['#233058','#a297bf','#f5c9bd','#39527d','#48779a'],['#171e44','#586299','#e6e4c9','#2d4269','#526c99'],['#624668','#e9a08a','#ffe7af','#4c5a80','#6d899b']];palettes.push(['#41605a','#95a66a','#fce4ae','#315865','#588d87']);const p=palettes[Math.floor(index/3)],g=c.createLinearGradient(0,0,0,31);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,48,48);c.fillStyle=p[2];for(let y=-5;y<=5;y++){let w=Math.floor(Math.sqrt(26-y*y));c.fillRect(32-w,15+y,w*2,1)}for(let x=0;x<48;x++){const y=24+Math.round(3*Math.sin(x/7)+2*Math.cos(x/4));c.fillStyle=p[3];c.fillRect(x,y,1,48-y)}for(let i=0;i<50;i++){c.fillStyle=i%5?p[4]:p[1];c.fillRect((i*31)%48,30+(i*13)%18,1+i%6,1)}c.fillStyle=p[0];for(let x=0;x<48;x++){let h=Math.max(0,9-x*.4+2*Math.sin(x));c.fillRect(x,48-h,1,h)}}
+function cover(){const c=el('cover').getContext('2d');const palettes=[['#233058','#a297bf','#f5c9bd','#39527d','#48779a'],['#171e44','#586299','#e6e4c9','#2d4269','#526c99'],['#624668','#e9a08a','#ffe7af','#4c5a80','#6d899b']];palettes.push(['#41605a','#95a66a','#fce4ae','#315865','#588d87'],['#243750','#74a2a7','#eff0c6','#304b64','#518995']);const p=palettes[Math.floor(index/3)],g=c.createLinearGradient(0,0,0,31);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);c.fillStyle=g;c.fillRect(0,0,48,48);c.fillStyle=p[2];for(let y=-5;y<=5;y++){let w=Math.floor(Math.sqrt(26-y*y));c.fillRect(32-w,15+y,w*2,1)}for(let x=0;x<48;x++){const y=24+Math.round(3*Math.sin(x/7)+2*Math.cos(x/4));c.fillStyle=p[3];c.fillRect(x,y,1,48-y)}for(let i=0;i<50;i++){c.fillStyle=i%5?p[4]:p[1];c.fillRect((i*31)%48,30+(i*13)%18,1+i%6,1)}c.fillStyle=p[0];for(let x=0;x<48;x++){let h=Math.max(0,9-x*.4+2*Math.sin(x));c.fillRect(x,48-h,1,h)}}
 function loadTrack(track){
  if(trackLoad?.track===track)return trackLoad.promise;
  trackLoad?.controller.abort();
  const controller=new AbortController();
  const loading={track,controller};
- loading.promise=fetch('audio/bgm/'+tracks[track].id+'.mp3',{signal:controller.signal}).then(response=>{
+ const {id,file}=tracks[track];
+ loading.promise=fetch(file||'audio/bgm/'+id+'.mp3',{signal:controller.signal}).then(response=>{
   if(!response.ok)throw new Error('BGM download failed');
   return response.arrayBuffer()
  }).then(bytes=>audioContext.decodeAudioData(bytes)).catch(error=>{
@@ -86,9 +87,12 @@ function select(n,resume){
  trackSelect.value=String(index);
  el('track').textContent=track.title;
  el('genre').textContent=track.genre+' · '+track.artist;
- el('track-source').href=track.source;
- el('track-license').href=track.license;
- el('track-license').textContent=track.licenseName;
+ el('track-credit').hidden=!track.source;
+ if(track.source){
+  el('track-source').href=track.source;
+  el('track-license').href=track.license;
+  el('track-license').textContent=track.licenseName;
+ }
  cover();
  el('error').hidden=true;save();
  if(resume)start()

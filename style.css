@@ -65,5 +65,5 @@ main.wrap{padding-top:20px}
  color:#e7edf8;
  font:inherit;
 }
-.track-credit { display:flex; flex-wrap:wrap; gap:4px 10px }
+.track-credit:not([hidden]) { display:flex; flex-wrap:wrap; gap:4px 10px }
 .track-credit a { color:#a5e5df }
