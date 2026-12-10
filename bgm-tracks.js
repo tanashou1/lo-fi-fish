@@ -1,13 +1,13 @@
 'use strict';
 const tracks = [
   {
-    "id": "study-and-relax",
-    "title": "Study And Relax",
-    "artist": "Kevin MacLeod",
+    "id": "lofi-music-001",
+    "title": "Lofi Music 001",
+    "artist": "Luisalvaz",
     "genre": "Lo-Fi",
-    "source": "https://commons.wikimedia.org/wiki/File:Study_And_Relax_by_Kevin_MacLeod.ogg",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "licenseName": "CC BY 4.0"
+    "source": "https://commons.wikimedia.org/wiki/File:Lofi_music_001.wav",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseName": "CC0"
   },
   {
     "id": "laxin",
@@ -28,11 +28,11 @@ const tracks = [
     "licenseName": "CC BY 4.0"
   },
   {
-    "id": "la-douceur",
-    "title": "la douceur",
+    "id": "a-sieve",
+    "title": "a sieve",
     "artist": "Patricia Taxxon",
     "genre": "アンビエント",
-    "source": "https://commons.wikimedia.org/wiki/File:Ten_Skies_-_la_douceur.ogg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ten_Skies_-_a_sieve.ogg",
     "license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "licenseName": "CC BY-SA 4.0"
   },

@@ -67,3 +67,7 @@ main.wrap{padding-top:20px}
 }
 .track-credit:not([hidden]) { display:flex; flex-wrap:wrap; gap:4px 10px }
 .track-credit a { color:#a5e5df }
+
+.install { margin:0 0 26px; color:#b9cbdc; font-size:.875rem }
+.install button { padding:6px 10px; border:1px solid #3b5567; border-radius:6px; color:#d5e8ee }
+.install p { margin:8px 0 0 }

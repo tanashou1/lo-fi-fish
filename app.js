@@ -5,11 +5,17 @@ let offset=0, playing=false, requestId=0;
 let trackLoad;
 let volume=1, muted=false;
 let index=0,savedVolume=45;
-try{const pref=JSON.parse(localStorage.getItem('aqua-drift')||'{}');const previous=tracks.findIndex(track=>track.id===pref.track);if(previous>=0)index=previous;if(Number.isFinite(pref.volume))savedVolume=Math.min(100,Math.max(0,pref.volume))}catch{}
+try{
+ const pref=JSON.parse(localStorage.getItem('aqua-drift')||'{}');
+ const replacements={'study-and-relax':'lofi-music-001','la-douceur':'a-sieve'};
+ const previous=tracks.findIndex(track=>track.id===(replacements[pref.track]||pref.track));
+ if(previous>=0)index=previous;
+ if(Number.isFinite(pref.volume))savedVolume=Math.min(100,Math.max(0,pref.volume));
+}catch{}
 function save(){try{localStorage.setItem('aqua-drift',JSON.stringify({track:tracks[index].id,volume:volume*100}))}catch{}}
 const icon=path=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
 el('prev').innerHTML=icon('M6 5h2v14H6zm12 0L9 12l9 7z');el('next').innerHTML=icon('M16 5h2v14h-2zM6 5l9 7-9 7z');
-function playUI(){el('tank-bgm').textContent=!playing?'♫ OFF':'♫ ON';el('tank-bgm').setAttribute('aria-pressed',String(playing));el('play').innerHTML=icon(!playing?'M8 4l13 8-13 8z':'M6 5h4v14H6zm8 0h4v14h-4z');el('play').title=!playing?'BGMを再生':'BGMを一時停止';el('play').setAttribute('aria-label',el('play').title)}
+function playUI(){sound.update();el('play').innerHTML=icon(!playing?'M8 4l13 8-13 8z':'M6 5h4v14H6zm8 0h4v14h-4z');el('play').title=!playing?'BGMを再生':'BGMを一時停止';el('play').setAttribute('aria-label',el('play').title)}
 function volumeUI(){if(output)output.gain.value=muted?0:volume;let v=muted?0:Math.round(volume*100);el('volume').value=v;el('level').textContent=v+'%';el('mute').title=v?'消音':'消音を解除';el('mute').setAttribute('aria-label',el('mute').title);el('mute').style.opacity=v?1:.55}
 volume=savedVolume/100;let audible=savedVolume||45;
 el('volume').oninput=e=>{muted=false;volume=Number(e.target.value)/100;if(volume)audible=Number(e.target.value);volumeUI();save()};
@@ -99,7 +105,9 @@ function select(n,resume){
 }
 el('prev').onclick=()=>select(index-1,playing);
 el('next').onclick=()=>select(index+1,playing);
-el('tank-bgm').onclick=el('play').onclick=()=>playing?pause():start();
+const bgmChannel={active:()=>playing,play:start,pause};
+sound.add(bgmChannel);
+el('play').onclick=()=>playing?pause():sound.play(bgmChannel);
 select(index,false);volumeUI();
 function clock(){el('clock').textContent=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',hour12:false})}clock();setInterval(clock,10000);
 const tank=el('tank'),expand=el('expand');

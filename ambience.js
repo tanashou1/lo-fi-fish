@@ -21,22 +21,28 @@ for (const layer of document.querySelectorAll('.layer')) {
     button.setAttribute('aria-pressed', String(!audio.paused));
     button.setAttribute('aria-label', label + (audio.paused ? 'を再生' : 'を停止'));
     button.querySelector('span').textContent = audio.paused ? '▶' : 'Ⅱ';
+    sound.update();
   }
   slider.oninput = () => {
     updateVolume();
     try { localStorage.setItem('volume-' + key, slider.value); } catch {}
   };
-  button.onclick = async () => {
-    const error = document.querySelector('#ambient-error');
-    error.hidden = true;
-    if (!audio.paused) return audio.pause();
-    try { await audio.play(); }
-    catch (failure) {
-      if (failure.name === 'AbortError') return;
-      error.textContent = label + 'を読み込めませんでした。もう一度再生してください。';
-      error.hidden = false;
+  const channel = {
+    active: () => !audio.paused,
+    pause: () => audio.pause(),
+    play: async () => {
+      const error = document.querySelector('#ambient-error');
+      error.hidden = true;
+      try { await audio.play(); }
+      catch (failure) {
+        if (failure.name === 'AbortError') return;
+        error.textContent = label + 'を読み込めませんでした。もう一度再生してください。';
+        error.hidden = false;
+      }
     }
   };
+  button.onclick = () => channel.active() ? channel.pause() : sound.play(channel);
+  sound.add(channel);
   audio.onplay = audio.onpause = updateButton;
   updateVolume();
 }
