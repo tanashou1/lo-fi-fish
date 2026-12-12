@@ -1,9 +1,9 @@
 'use strict';
-const cacheName = 'lo-fi-fish-shell-v1';
+const cacheName = 'lo-fi-fish-shell-v2';
 const shell = [
   './', './style.css?v=install', './reef.js?v=garden-details', './fish.svg',
-  './bgm-tracks.js?v=install', './sound.js?v=install', './app.js?v=install',
-  './ambience.js?v=install', './install.js', './manifest.webmanifest',
+  './bgm-tracks.js?v=install', './sound.js?v=install', './app.js?v=mobile-audio',
+  './ambience.js?v=mobile-audio', './install.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png',
   ...['river', 'marsh', 'pond', 'goldfish', 'medaka', 'koiGarden', 'giverny']
     .map(name => './scenery/' + name + '.png?v=garden-details'),
